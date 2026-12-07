@@ -1,0 +1,86 @@
+{
+	"name": "PL_SOURCE_TO_SILVER_MAIN",
+	"properties": {
+		"activities": [
+			{
+				"name": "READ_SOURCE_TABLES_LIST",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT TABLE_ID FROM CTRL.TABLE_CONFIG\n     WHERE IS_ACTIVE=1 \nAND SOURCE_SYSTEM='@{pipeline().parameters.SOURCE_SYSTEM}'",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "AzureSqlTable1",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "INGEST_ALL_TABLES",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "READ_SOURCE_TABLES_LIST",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('READ_SOURCE_TABLES_LIST').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "VARIABLE_1",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "TEST",
+								"value": {
+									"value": "@item().TABLE_ID",
+									"type": "Expression"
+								}
+							}
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"SOURCE_SYSTEM": {
+				"type": "string",
+				"defaultValue": "NEON_POSTGRES"
+			}
+		},
+		"variables": {
+			"TEST": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
+}
