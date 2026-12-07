@@ -1,0 +1,23 @@
+{
+	"name": "Ls_azure_sql_database",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "caresync-health-server.database.windows.net",
+			"database": "caresync_health_DB",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "caresync-health-server",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "Ls_key_vault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "caresync-sql-server"
+			}
+		}
+	}
+}
