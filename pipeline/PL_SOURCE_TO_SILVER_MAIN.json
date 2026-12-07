@@ -61,7 +61,7 @@
 							"typeProperties": {
 								"variableName": "TEST",
 								"value": {
-									"value": "@item().TABLE_ID",
+									"value": "@string(item().TABLE_ID)",
 									"type": "Expression"
 								}
 							}
