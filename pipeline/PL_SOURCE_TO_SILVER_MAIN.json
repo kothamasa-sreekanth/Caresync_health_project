@@ -74,6 +74,10 @@
 									"TABLE_ID": {
 										"value": "@item().table_id",
 										"type": "Expression"
+									},
+									"adf_run_id": {
+										"value": "@pipeline().parameters.adf_run_id",
+										"type": "Expression"
 									}
 								}
 							}
@@ -134,7 +138,10 @@
 								"scripts": [
 									{
 										"type": "Query",
-										"text": "INSERT INTO ctrl.audit_log (adf_run_id,table_id,stage,status,start_time) \nVALUES ('a1',@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',\nSYSUTCDATETIME())"
+										"text": {
+											"value": "update  ctrl.audit_log \nset status='FAILED', end_time=SYSUTCDATETIME()\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}' \nand table_id=@{item().table_id};",
+											"type": "Expression"
+										}
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
@@ -148,6 +155,10 @@
 			"SOURCE_SYSTEM": {
 				"type": "string",
 				"defaultValue": "NEON_POSTGRES"
+			},
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "a1"
 			}
 		},
 		"variables": {
