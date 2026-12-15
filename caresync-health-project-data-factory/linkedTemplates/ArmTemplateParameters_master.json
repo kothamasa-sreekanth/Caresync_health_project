@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "caresync-health-project-data-factory"
+		},
+		"Ls_Postgresql_properties_typeProperties_server": {
+			"value": "ep-broad-flower-bi5s4021-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"Ls_Postgresql_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"Ls_Postgresql_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"Ls_adls_properties_typeProperties_url": {
+			"value": "https://caresynchealthprojectstg.dfs.core.windows.net/"
+		},
+		"Ls_azure_sql_database_properties_typeProperties_server": {
+			"value": "caresync-health-server.database.windows.net"
+		},
+		"Ls_azure_sql_database_properties_typeProperties_database": {
+			"value": "caresync_health_DB"
+		},
+		"Ls_azure_sql_database_properties_typeProperties_userName": {
+			"value": "caresync-health-server"
+		},
+		"Ls_key_vault_properties_typeProperties_baseUrl": {
+			"value": "https://Care-sync-key-vault.vault.azure.net/"
+		},
+		"caresync_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "1209-073943-bagwdrj6"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
