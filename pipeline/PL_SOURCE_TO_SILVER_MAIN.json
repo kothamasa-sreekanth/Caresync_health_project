@@ -155,7 +155,7 @@
 		"parameters": {
 			"SOURCE_SYSTEM": {
 				"type": "string",
-				"defaultValue": "adls"
+				"defaultValue": "adls_csv"
 			},
 			"adf_run_id": {
 				"type": "string",
