@@ -591,7 +591,7 @@
 											{
 												"type": "Query",
 												"text": {
-													"value": "update ctrl.watermark\nset watermark_value=SYSUTCDATETIME()\nwhere table_id=@{pipeline().parameters.TABLE_ID}",
+													"value": "UPDATE ctrl.watermark\nSET watermark_value =\n    CAST(\n        SYSUTCDATETIME() AT TIME ZONE 'UTC'\n        AT TIME ZONE 'India Standard Time'\n        AS DATETIME2\n    )\nWHERE table_id = @{pipeline().parameters.TABLE_ID}",
 													"type": "Expression"
 												}
 											}
