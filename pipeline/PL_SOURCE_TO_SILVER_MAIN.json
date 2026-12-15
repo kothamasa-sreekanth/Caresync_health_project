@@ -155,11 +155,11 @@
 		"parameters": {
 			"SOURCE_SYSTEM": {
 				"type": "string",
-				"defaultValue": "NEON_POSTGRES"
+				"defaultValue": "adls"
 			},
 			"adf_run_id": {
 				"type": "string",
-				"defaultValue": "a3"
+				"defaultValue": "a5"
 			}
 		},
 		"variables": {
