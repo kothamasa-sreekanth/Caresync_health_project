@@ -292,7 +292,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "UPDATE ctrl.watermark\nSET watermark_value =\n    CAST(\n        SYSUTCDATETIME() AT TIME ZONE 'UTC'\n        AT TIME ZONE 'India Standard Time'\n        AS DATETIME2\n    )\nWHERE table_id = @{pipeline().parameters.TABLE_ID}",
+											"value": "UPDATE ctrl.watermark\nSET watermark_value = SYSUTCDATETIME()\nWHERE table_id = @{pipeline().parameters.TABLE_ID};",
 											"type": "Expression"
 										}
 									}
